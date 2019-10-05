@@ -6,7 +6,7 @@
 ***
 
 
-## How we solved it:
+## How we solved it : :sunglasses::sunglasses::sunglasses:
 ### Running tests within a browser context
 We first considered Jest for our testing suite. But Jest runs in Node. It does provide a _virtual DOM_ for browser based apps but this virtual DOM doesn't make use of the Web Audio API which is at the core of Syne.
 
@@ -40,5 +40,6 @@ Instead, that virtual display can be enabled by requiring a "service" from Travi
 ```
 services:
   - xvfb
+```
 
-
+Now we can run Karma within our build, which will launch Firefox loaded with our source files and jasmine spec files, which will use that display. :tada:
