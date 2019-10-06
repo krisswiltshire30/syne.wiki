@@ -1,7 +1,7 @@
 ## class Solid
 ###### A new solid object can be created by calling Solid with one parameter, a THREE scene object, _scene_
  ``` solidObject = new Solid(scene); ```
-This will create a new object with state defined by a THREE scene object instantiated when our canvas is set up, which attach our object to a scene within a canvas, and a THREE meshNormalMaterial(of THREEs material base class) that map over the normal vectors of the solid object once they are set. Wireframe is set to true upon instantiation (default false)
+This will create a new object with state defined by scene and material. Scene is a THREE scene object instantiated when our canvas is set up, which attach our object to a scene within a canvas, and material a THREE meshNormalMaterial(of THREEs material base class) that maps over the normal vectors of the solid object once they are set. Wireframe is set to true upon instantiation (default false).
 _initially no volume to map over_
 
 The Solid class contains three methods that take arguments (float values between 0 & 1) representative of a sliding scale between the mininum and maximum value of a generic property. This properties changing values are to be visualised in 3D space by calling these methods on the solid.
@@ -28,14 +28,22 @@ shapeObject.changePosition(posX, posY, posZ);
 ```
  
 ## class Cube 
-- #constructor(_width, height, depth, positionX, positionY, positionZ, scene_)
+- #### constructor(_width, height, depth, positionX, positionY, positionZ, scene_)
 ### inherits from Solid
-_to be completed_
+Instantiates solid, with THREE.BoxGeometry of equal width, height and depth set in constructor.
+Position within the canvas defined by scene parameter(THREE JS scene) is set by the position parameters (x, y and z co-ordinates)
 ## class Sphere 
-- #constructor(_radius, positionX, positionY, positionZ, scene_)
+- ##### constructor(_radius, positionX, positionY, positionZ, scene_)
 ### inherits from Solid
-_to be completed_
+Instantiates solid object, with THREE.SphereGeometry of radius set in constructor.
+Position within the canvas defined by scene parameter(THREE JS scene) is set by the position parameters (x, y and z co-ordinates)
 ## class Tetra 
-- #constructor(_radius, positionX, positionY, positionZ, scene_)
+- ##### constructor(_radius, positionX, positionY, positionZ, scene_)
 ### inherit from Solid
-_to be completed_
+Instantiates solid object, with THREE.TetrahedronGeometry of radius set in constructor.
+Position within the canvas defined by scene parameter(THREE JS scene) is set by the position parameters (x, y and z co-ordinates)
+## class Octa 
+- ##### constructor(_radius, positionX, positionY, positionZ, scene_)
+### inherit from Solid
+Instantiates solid object, with THREE.OctahedronGeometry of radius set in constructor.
+Position within the canvas defined by scene parameter(THREE JS scene) is set by the position parameters (x, y and z co-ordinates)
