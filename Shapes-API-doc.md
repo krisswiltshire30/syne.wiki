@@ -1,7 +1,8 @@
 ## class Solid
-##### A new solid object can be created by calling
+###### A new solid object can be created by calling Solid with one parameter, a THREE scene object, _scene_
  ``` solidObject = new Solid(scene); ```
-This will create a new object with state defined by a THREE scene object instantiated when our canvas is set up, and a THREE meshNormalMaterial(of THREEs material base class) that maps over the normal vectors of the solid object once they are set (initially no volume to map over).
+This will create a new object with state defined by a THREE scene object instantiated when our canvas is set up, and a THREE meshNormalMaterial(of THREEs material base class) that attach the solid to a specific scene and maps over the normal vectors of the solid object once they are set with wireframe set to true (default false)
+_initially no volume to map over_
 
 The Solid class contains three methods that take arguments (float values between 0 & 1) representative of a sliding scale between the mininum and maximum value of a generic property. This properties changing values are to be visualised in 3D space by calling these methods on the solid.
 
