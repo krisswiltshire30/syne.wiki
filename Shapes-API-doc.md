@@ -1,5 +1,5 @@
 ## class Solid
-#####A new solid object can be created by calling
+##### A new solid object can be created by calling
  ``` solidObject = new Solid(scene); ```
 This will create a new object with state defined by a THREE scene object instantiated when our canvas is set up, and a THREE meshNormalMaterial(of THREEs material base class) that maps over the normal vectors of the solid object once they are set (initially no volume to map over).
 
