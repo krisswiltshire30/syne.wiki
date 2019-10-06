@@ -2,7 +2,8 @@
 - #constructor(_scene_)
 _to be completed_
 The Solid class contains three methods that take arguments (scaled float values) corresponding to the strength of sound waves over a particular range of frequencies. 
-* The changeScale method takes one argument (sizeScaler) that controls the size of the shape, and scales the shapes proportionally along its x, y and z axes. The relationship between the scaling value and the increase/decrease with where the shapes face/faces intersect with the three axes is linear.
+* changeScale method:
+ takes one argument (sizeScaler) that controls the size of the shape, and scales the shapes proportionally along its x, y and z axes. The relationship between the scaling value and the increase/decrease with where the shapes face/faces intersect with the three axes is linear.
 ```
   changeScale(sizeScaler) {
     this.shape.scale.x = sizeScaler;
@@ -11,7 +12,8 @@ The Solid class contains three methods that take arguments (scaled float values)
     return this.shape.scale
   }
 ```
-* The changeOpacity method takes one argument (scalingValue), a decimal between 0 and 1 that controls the opacity. 0 is transparent and 1 therefore completely opaque with full colour values. 
+* changeOpacity method 
+takes one argument (scalingValue), a decimal between 0 and 1 that controls the opacity. 0 is transparent and 1 therefore completely opaque with full colour values. 
 ```
   changeOpacity(scalingValue) {
     this.material.transparent = true;
@@ -19,7 +21,8 @@ The Solid class contains three methods that take arguments (scaled float values)
     return this.material.opacity;
   }
 ```
-* The changePosition method takes three integer values, which determine the position of the shape in 3 dimensional space on our canvas. They determine the x, y and z values for the centre of the solid in question.
+* changePosition method 
+takes three integer values, which determine the position of the shape in 3 dimensional space on our canvas. They determine the x, y and z values for the centre point of the solid in question.
 ```
   changePosition(posX, posY, posZ) {
     this.shape.position.x = posX;
