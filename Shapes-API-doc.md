@@ -27,7 +27,7 @@ shapeObject.changeOpacity(0.5);
 shapeObject.changePosition(posX, posY, posZ);   
 //returns shapeObject.position (a THREE.vector3 object with posX, posY and posZ as parameters determining new position of shape)
 ```
- 
+-------------------------------------------------------------------------------------------------------------------
 ## class Cube 
 ###### inherits from Solid
 - #### constructor(_width, height, depth, positionX, positionY, positionZ, scene_)
