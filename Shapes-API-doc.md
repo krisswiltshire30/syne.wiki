@@ -1,7 +1,7 @@
 ## class Solid
-- #constructor(_scene_)
-_to be completed_
+
 The Solid class contains three methods that take arguments (scaled float values) corresponding to the strength of sound waves over a particular range of frequencies. 
+
 #### changeScale method: 
 * takes one argument (sizeScaler) that controls the size of the shape, and scales the shapes proportionally along its x, y and z axes. The relationship between the scaling value and the increase/decrease with where the shapes face/faces intersect with the three axes is linear.
 ```
