@@ -1,35 +1,28 @@
 ## class Solid
+A new solid object can be created by calling ``` solidObject = new Solid(scene); ```
+This will create a new object with state defined by a THREE scene object instantiated when our canvas is set up, and the material  which is a THREE meshNormalMaterial(of THREEs material base class) that maps over the normal vectors of the solid object once they are set.
 
-The Solid class contains three methods that take arguments (scaled float values) corresponding to the strength of sound waves over a particular range of frequencies. 
+The Solid class contains three methods that take arguments (float values between 0 & 1) representative of a sliding scale between the mininum and maximum value of a generic property. This properties changing values are to be visualised in 3D space by calling these methods on the solid.
+
+(I think eventually it will be 0 -> 1 or a corresponding percentage value?)
 
 #### changeScale method: 
-* takes one argument (sizeScaler) that controls the size of the shape, and scales the shapes proportionally along its x, y and z axes. The relationship between the scaling value and the increase/decrease with where the shapes face/faces intersect with the three axes is linear.
+* takes one argument (sizeScaler) that controls the size of the shape, and scales the shapes proportionally along its x, y and z axes. The relationship between the scaling value and the change in distance between the shapes centre and where the face/vertices intersect the three axes is linear.
 ```
-  changeScale(sizeScaler) {
-    this.shape.scale.x = sizeScaler;
-    this.shape.scale.y = sizeScaler;
-    this.shape.scale.z = sizeScaler;
-    return this.shape.scale
-  }
+ shapeObject.changeScale(sizeScaler);
+//returns Vector3 object(three values) which set the size of the object relative to its original Vector3 values (1, 1, 1)
 ```
 #### changeOpacity method: 
-* takes one argument (scalingValue), a decimal between 0 and 1 that controls the opacity. 0 is transparent and 1 therefore completely opaque with full colour values. 
+* takes one argument (scalingValue), a decimal between 0 and 1 that controls the opacity. 0 is transparent and 1 therefore completely opaque with full colour values. This will set the MeshNormalMaterial objects opacity value, which is what wraps the shape the methods called on. 
 ```
-  changeOpacity(scalingValue) {
-    this.material.transparent = true;
-    this.material.opacity = scalingValue;
-    return this.material.opacity;
-  }
+shapeObject.changeOpacity(0.5);
+//returns shapeObject.material.opacity (now set to 0.5 in this scenario);
 ```
 #### changePosition method 
-* takes three integer values, which determine the position of the shape in 3 dimensional space on our canvas. They determine the x, y and z values for the centre point of the solid in question.
+* takes three integer values, which determine the position of the shape in 3 dimensional space on our canvas. They determine the x, y and z values for the centre point of the shape in question. The return value of this function is a THREE.Vector3 object, with x, y, and z values passed as parameters (the integer values passed into changePosition) 
 ```
-  changePosition(posX, posY, posZ) {
-    this.shape.position.x = posX;
-    this.shape.position.y = posY;
-    this.shape.position.z = posZ;
-    return this.shape.position
-  }
+shapeObject.changePosition(posX, posY, posZ);   
+//returns shapeObject.position (a THREE.vector3 object with posX, posY and posZ as parameters determining new position of shape)
 ```
  
 ## class Cube 
