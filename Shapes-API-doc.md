@@ -1,10 +1,11 @@
 ## class Solid
-A new solid object can be created by calling ``` solidObject = new Solid(scene); ```
-This will create a new object with state defined by a THREE scene object instantiated when our canvas is set up, and the material  which is a THREE meshNormalMaterial(of THREEs material base class) that maps over the normal vectors of the solid object once they are set.
+#####A new solid object can be created by calling
+ ``` solidObject = new Solid(scene); ```
+This will create a new object with state defined by a THREE scene object instantiated when our canvas is set up, and a THREE meshNormalMaterial(of THREEs material base class) that maps over the normal vectors of the solid object once they are set (initially no volume to map over).
 
 The Solid class contains three methods that take arguments (float values between 0 & 1) representative of a sliding scale between the mininum and maximum value of a generic property. This properties changing values are to be visualised in 3D space by calling these methods on the solid.
 
-(I think eventually it will be 0 -> 1 or a corresponding percentage value?)
+_I think eventually it will be 0 -> 1 or a corresponding percentage value?_ *remove*
 
 #### changeScale method: 
 * takes one argument (sizeScaler) that controls the size of the shape, and scales the shapes proportionally along its x, y and z axes. The relationship between the scaling value and the change in distance between the shapes centre and where the face/vertices intersect the three axes is linear.
