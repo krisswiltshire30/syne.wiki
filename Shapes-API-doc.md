@@ -29,22 +29,26 @@ shapeObject.changePosition(posX, posY, posZ);
 ```
  
 ## class Cube 
-- #### constructor(_width, height, depth, positionX, positionY, positionZ, scene_)
 ###### inherits from Solid
+- #### constructor(_width, height, depth, positionX, positionY, positionZ, scene_)
+
 Instantiates solid, with THREE.BoxGeometry of equal width, height and depth set in constructor.
 Position within the canvas defined by scene parameter(THREE JS scene) is set by the position parameters (x, y and z co-ordinates)
 ## class Sphere 
-- ##### constructor(_radius, positionX, positionY, positionZ, scene_)
 ###### inherits from Solid
+- ##### constructor(_radius, positionX, positionY, positionZ, scene_)
+
 Instantiates solid object, with THREE.SphereGeometry of radius set in constructor.
 Position within the canvas defined by scene parameter(THREE JS scene) is set by the position parameters (x, y and z co-ordinates)
 ## class Tetra 
-- ##### constructor(_radius, positionX, positionY, positionZ, scene_)
 ###### inherits from Solid
+- ##### constructor(_radius, positionX, positionY, positionZ, scene_)
+
 Instantiates solid object, with THREE.TetrahedronGeometry of radius set in constructor.
 Position within the canvas defined by scene parameter(THREE JS scene) is set by the position parameters (x, y and z co-ordinates)
 ## class Octa 
-- ##### constructor(_radius, positionX, positionY, positionZ, scene_)
 ###### inherits from Solid
+- ##### constructor(_radius, positionX, positionY, positionZ, scene_)
+
 Instantiates solid object, with THREE.OctahedronGeometry of radius set in constructor.
 Position within the canvas defined by scene parameter(THREE JS scene) is set by the position parameters (x, y and z co-ordinates)
