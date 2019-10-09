@@ -1,28 +1,35 @@
-# class AudioTool
-
-The AudioTool class contains static (class) methods that wrap the Web Audio API and allow for audio stream analysis.
-
-**NOTE** : The .getAudioInput() method needs to be called within an async function, due to the fact that all analysis relies on the user giving permission to access their audio stream.
-
-Example usage:
-
+## _AudioTool is an object that contains functions which wrap the Web Audio API to provide easier setup and analysis of an audio stream from the browser._
+### - Setup
+The `setup()` method must be called before any other method is called: 
 ```javascript
-let context, source, analyser;
-
-(async () => {
-  context = new AudioContext || new webkitAudioContext;; //initializes an audio context
-  source = await AudioTool.getUserInput(context); // returns an audio node
-  analyser = AudioTool.getAnalyser(source, context); // uses the context to create an analyser node
-                                                     // and connects it to our source
-})();
+AudioTool.setup()
 ```
+This prompts the user for permission to use their microphone. Once the permission is granted, `AudioTool.isSetup` is set to true, which can be used as a condition for calling other methods:
+```javascript
+AudioTool.setup();
+if (AudioTool.isSetup){
+  levelArray = AudioTool.getLevels();
+}
+```
+### - Array of Frequency values:
+`AudioTool.getLevels()` => Uint8Array with 1024 values, each representing the current amplitude of a 20Hz slice of the spectrum. Values range from 0 to 255.
 
-***
 
-## AudioTool::methods (class/static methods)
+### - Sub, Bass, Mids and Treble
 
-- static getLevels(_analyser_) => _Array_
+Four objects rely on AudioTool for providing data related to Sub bass, Bass, Mid and Treble frequencies by analyzing a slice of the array returned by `AudioTool.getLevels()`
+ - **Sub**: First 3 values
+ - **Bass**: 4th to 25th value
+ - **Mids**: 26th to 204th value
+ - **Treble**: All values from the 205th
 
-- static getBassEnergy(_analyser_) => _Array_
+Each of those have those methods available:
+ - **_getEnergy() => Array_**
 
-_...To be completed_
+   Returns the corresponding slice of the `AudioTool.getLevels()` array, as described above.
+ - **_getAvg(percent) => int or float_**
+
+   Returns the average value of the getEnergy() array. If a truthy value is passed as the _percent_ argument, the method will return a value in the range 0 to 1 instead of the original 0 to 255.
+ - **_getMaxLevel() => int_**
+
+   Returns the maximum value of the getEnergy array.
